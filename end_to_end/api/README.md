@@ -1,4 +1,4 @@
-# End-to-End API
+# end_to_end api
 
 A FastAPI application that exposes conversational agents built with LangGraph,
 persists selected conversations and graph checkpoints in PostgreSQL, and mounts
