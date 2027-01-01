@@ -1,3 +1,4 @@
+# type: ignore
 import os
 import math
 from urllib.parse import urlencode

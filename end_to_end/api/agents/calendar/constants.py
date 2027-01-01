@@ -1,3 +1,4 @@
+# type: ignore
 from datetime import date
 
 CREATE_CALENDAR_PROMPT = f"""

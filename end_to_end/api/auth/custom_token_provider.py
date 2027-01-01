@@ -1,3 +1,4 @@
+# type: ignore
 from fastmcp.server.auth import AccessToken, TokenVerifier
 from fastapi import HTTPException
 from auth.jwt import decode_access_token

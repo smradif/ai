@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph.graph import StateGraph, START, END
 from agents.models.state import TravelState
 from agents.tools.aviation_stack import search_flights

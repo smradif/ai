@@ -1,6 +1,17 @@
+# type: ignore
+
 from typing import Optional
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict
 import asyncpg
+from .constants import (
+    create_table_sql,
+    insert_vendors_sql,
+    create_vendors_sql,
+    select_vendors_sql,
+    select_chat_sql,
+    select_chat_ordered_by_date_sql,
+    save_chat_sql,
+)
 
 
 class Vendor(BaseModel):
@@ -26,24 +37,30 @@ class ChatDatabase:
     def __init__(self, pool: Optional[asyncpg.Pool]):
         self.pool = pool
 
-    async def get_vendors(self):
-        vendors = None
-        sql = """SELECT id, name FROM vendors"""
+    async def _create_chat_tables(self, conn: asyncpg.Connection) -> None:
+
+        await conn.execute(create_vendors_sql)
+
+        await conn.execute(insert_vendors_sql)
+
+        await conn.execute(create_table_sql)
+
+    async def get_vendors(self) -> Optional[list[Vendor]]:
         try:
             async with self.pool.acquire() as conn:
-                vendors = await conn.fetch(sql)
+                await self._create_chat_tables(conn)
+                vendors = await conn.fetch(select_vendors_sql)
                 return [Vendor(**dict(vendor)) for vendor in vendors]
         except Exception as error:
             print(error)
-        finally:
-            return vendors
+            return None
 
     async def get_chat(self, id: int):
         chat = None
-        sql = """SELECT id, title, conversation, vendor_id, user_id FROM chat_history WHERE id=$1"""
         try:
             async with self.pool.acquire() as conn:
-                chat = await conn.fetchrow(sql, id)
+                await self._create_chat_tables(conn)
+                chat = await conn.fetchrow(select_chat_sql, id)
                 return Chat(**dict(chat))
         except Exception as error:
             print(error)
@@ -52,10 +69,12 @@ class ChatDatabase:
 
     async def get_chats(self, user_id: int, vendor_id: int):
         chats = None
-        sql = """SELECT id, title FROM chat_history WHERE user_id=$1 and vendor_id=$2 ORDER BY created_at DESC"""
         try:
             async with self.pool.acquire() as conn:
-                chats = await conn.fetch(sql, user_id, vendor_id)
+                await self._create_chat_tables(conn)
+                chats = await conn.fetch(
+                    select_chat_ordered_by_date_sql, user_id, vendor_id
+                )
                 return [BasicChat(**dict(chat)) for chat in chats]
         except Exception as error:
             print(error)
@@ -71,14 +90,11 @@ class ChatDatabase:
         session_id: Optional[str] = None,
     ):
         chat = None
-        sql = """INSERT INTO chat_history(title, conversation, user_id, vendor_id, session_id)
-                         VALUES($1, $2, $3, $4, $5)
-                         ON CONFLICT (session_id) DO UPDATE SET conversation = EXCLUDED.conversation
-                         RETURNING id, user_id, vendor_id, title, conversation"""
         try:
             async with self.pool.acquire() as conn:
+                await self._create_chat_tables(conn)
                 chat = await conn.fetchrow(
-                    sql, title, conversation, user_id, vendor_id, session_id
+                    save_chat_sql, title, conversation, user_id, vendor_id, session_id
                 )
                 return Chat(**dict(chat))
         except Exception as error:

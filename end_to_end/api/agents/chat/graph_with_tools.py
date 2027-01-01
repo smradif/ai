@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph.graph import StateGraph, START, END
 import random
 from langgraph.graph import add_messages

@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
-  getChatResponse,
-  getVendorsResponse,
   getChatsHistoryResponse,
-  getChatHistoryResponse,
-  isAuthenticated,
 } from "../../../service";
 import { ChatHistoryResponse } from "../../../types";
 import { ChatHistoryItem } from "./historyItem";

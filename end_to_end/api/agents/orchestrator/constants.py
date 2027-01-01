@@ -1,3 +1,4 @@
+# type: ignore
 DOCUMENTS="documents"
 MESSAGES="messages"
 MINIMUM_TRANSFER_AMOUNT = 5

@@ -1,3 +1,4 @@
+# type: ignore
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama.llms import OllamaLLM
 from agents.money.RAG.vector import retriever

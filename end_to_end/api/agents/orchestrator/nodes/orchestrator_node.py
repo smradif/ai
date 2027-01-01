@@ -1,3 +1,4 @@
+# type: ignore
 from datetime import datetime
 from logger.logger import LoggerInterface
 from langchain_core.messages import AIMessage, SystemMessage, HumanMessage

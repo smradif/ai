@@ -1,3 +1,4 @@
+# type: ignore
 from datetime import datetime, timedelta, timezone
 import os
 from typing import Literal

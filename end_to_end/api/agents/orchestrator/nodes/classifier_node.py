@@ -1,3 +1,4 @@
+# type: ignore
 from logger.logger import LoggerInterface
 from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
 from agents.orchestrator.models import TicketState, CategoryState

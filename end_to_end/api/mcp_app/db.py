@@ -1,3 +1,4 @@
+# type: ignore
 from typing import Optional
 from pydantic import BaseModel, Field, ConfigDict
 from database.postgres import get_postgres

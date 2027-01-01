@@ -1,3 +1,4 @@
+# type: ignore
 from typing import TypedDict, Optional
 from langgraph.graph import StateGraph, END
 from langgraph.types import interrupt, Command

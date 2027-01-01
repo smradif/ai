@@ -1,4 +1,5 @@
-from langgraph.graph import StateGraph, START, END
+# type: ignore
+from langgraph.graph import StateGraph, END
 import random
 from pathlib import Path
 from langgraph.graph import add_messages

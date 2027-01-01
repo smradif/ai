@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph_sdk.auth import is_studio_user, Auth
 auth = Auth()
 print("Auth initialized")

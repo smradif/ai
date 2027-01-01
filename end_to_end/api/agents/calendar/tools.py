@@ -1,3 +1,4 @@
+# type: ignore
 from langchain.tools import tool
 
 

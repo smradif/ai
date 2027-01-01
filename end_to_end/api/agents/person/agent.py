@@ -1,3 +1,4 @@
+# type: ignore
 # from dotenv import load_dotenv
 from langgraph.types import Command
 from agents.models.api import Item

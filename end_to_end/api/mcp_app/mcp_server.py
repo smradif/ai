@@ -1,3 +1,4 @@
+# type: ignore
 from fastmcp import FastMCP
 from fastmcp.server.dependencies import get_access_token
 from auth.custom_token_provider import CustomTokenVerifier

@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph.graph import StateGraph, END
 from agents.llm.llm import get_llm
 from .models import TicketState

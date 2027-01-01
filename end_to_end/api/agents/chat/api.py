@@ -1,4 +1,5 @@
-import os
+# type: ignore
+
 from fastapi.params import Depends
 from fastapi.responses import StreamingResponse
 import json

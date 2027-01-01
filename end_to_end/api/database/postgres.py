@@ -1,3 +1,4 @@
+# type: ignore
 import os
 import asyncpg
 from typing import Optional

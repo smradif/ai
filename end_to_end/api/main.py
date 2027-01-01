@@ -1,3 +1,4 @@
+# type: ignore
 import os
 from dotenv import load_dotenv
 

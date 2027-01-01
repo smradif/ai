@@ -77,7 +77,7 @@ export const ChatMessages = ({
       const reader = await getChatResponse({
         name: "",
         query,
-        vendor_id: selectedVendor,
+        vendor_id: selectedVendor || vendors[0].id,
         session_id: sessionId,
         previous_state_id: selectedChatId,
       });

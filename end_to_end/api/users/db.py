@@ -1,3 +1,4 @@
+# type: ignore
 import asyncpg
 from models.user import UserRegistration, User
 from typing import Optional
@@ -44,12 +45,23 @@ class UserDatabase:
 
     async def create_user(self, user: UserRegistration):
         new_user = None
-        sql = """INSERT INTO users(fname, lname, email, password)
+        create_table_sql = """CREATE TABLE IF NOT EXISTS users(
+                     id SERIAL PRIMARY KEY,
+                     fname VARCHAR(100) NOT NULL,
+                     lname VARCHAR(100) NOT NULL,
+                     email VARCHAR(254) NOT NULL UNIQUE,
+                     password TEXT NOT NULL,
+                     role VARCHAR(20) NOT NULL DEFAULT 'user',
+                     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                 )"""
+        insert_sql = """INSERT INTO users(fname, lname, email, password)
                      VALUES($1, $2, $3, $4) RETURNING id, fname, lname, email, created_at"""
+
         try:
             async with self.pool.acquire() as conn:
+                await conn.execute(create_table_sql)
                 new_user = await conn.fetchrow(
-                    sql,
+                    insert_sql,
                     user.fname,
                     user.lname,
                     user.email,

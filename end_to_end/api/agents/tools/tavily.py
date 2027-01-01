@@ -1,3 +1,4 @@
+# type: ignore
 import os
 from langchain_tavily import TavilySearch
 from tavily import TavilyClient

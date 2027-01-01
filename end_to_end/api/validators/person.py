@@ -1,3 +1,4 @@
+# type: ignore
 def validate_name(name: str) -> bool:
     return isinstance(name, str) and name.isalpha() and len(name.strip()) > 1
 

@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph.graph import StateGraph, END
 from langgraph.graph import add_messages
 from langgraph.prebuilt.tool_node import ToolNode

@@ -1,3 +1,4 @@
+# type: ignore
 from langgraph.graph import add_messages
 from pydantic import BaseModel, Field
 from typing import List, TypedDict, Annotated

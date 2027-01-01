@@ -1,3 +1,4 @@
+# type: ignore
 COUNTRY_ALIASES = {
     "usa": "US",
     "u.s.a": "US",

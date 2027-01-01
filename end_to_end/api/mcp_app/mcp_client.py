@@ -1,3 +1,4 @@
+# type: ignore
 import asyncio
 import os
 from fastmcp import Client

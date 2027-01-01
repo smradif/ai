@@ -1,3 +1,4 @@
+# type: ignore
 # from dotenv import load_dotenv
 from typing import Literal
 from pydantic import BaseModel

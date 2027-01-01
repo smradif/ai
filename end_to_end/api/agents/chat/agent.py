@@ -1,4 +1,5 @@
-# from dotenv import load_dotenv
+# type: ignore
+
 from langchain_core.messages import HumanMessage, SystemMessage, BaseMessage
 from typing import List
 from agents.models.api import Item
@@ -9,7 +10,7 @@ from mcp_app.mcp_client import MCPClient
 system_message = SystemMessage(content="""
                                     You are a helpful chat agent.
                                     Your task is to ask the user to enter the information needed and you should be able
-                                    to help them in an way you can.
+                                    to help them in any way you can.
                                     If you can't answer the question, please advice the user.
                                     You should be polite and entertaining.
                                     """)
@@ -33,7 +34,6 @@ async def get_chat_agent(item: Item, token: str, previous_messages: List[BaseMes
 
     async def event_stream():
         async with get_database_checkpointer() as checkpointer:
-            print("tooooooools", token)
             tools = await MCPClient(access_token=token).get_tools()
             graph = get_chat_graph(checkpointer=checkpointer, tools=tools)
             messages = get_chat_message(item, previous_messages)

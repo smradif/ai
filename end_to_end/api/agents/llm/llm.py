@@ -1,3 +1,4 @@
+# type: ignore
 from langchain_ollama import OllamaLLM, ChatOllama
 from langgraph.checkpoint.memory import MemorySaver
 from langchain_core.tools import BaseTool

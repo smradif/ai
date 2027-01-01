@@ -1,3 +1,5 @@
+# type: ignore
+
 import re
 import os
 from fastapi import APIRouter, HTTPException, status

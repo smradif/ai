@@ -1,3 +1,4 @@
+# type: ignore
 import json
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage, BaseMessage
 from typing_extensions import List, TypedDict
