@@ -1,4 +1,4 @@
-from threading import Thread, Lock
+from threading import Thread
 from concurrent.futures import ThreadPoolExecutor
 import time
 
@@ -10,7 +10,7 @@ def download(url: str):
 
 urls = ["url1", "url2", "url3"]
 
-threads = []
+threads: list[Thread] = []
 
 for url in urls:
     thread = Thread(target=download, args=(url,))

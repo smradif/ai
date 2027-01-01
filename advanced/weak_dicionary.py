@@ -8,7 +8,7 @@ class Widget:
         return f"Widget ({self.name})"
 
 
-widget_dict = WeakKeyDictionary()
+widget_dict: WeakKeyDictionary[Widget, dict[str, str]] = WeakKeyDictionary()
 
 widget1 = Widget("Button1")
 widget2 = Widget("Button2")

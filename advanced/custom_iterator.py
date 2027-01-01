@@ -1,5 +1,5 @@
 class CustomIterator:
-    def __init__(self, start, end):
+    def __init__(self, start: int, end: int) -> None:
         self.__current = start
         self.__end = end
 
